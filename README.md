@@ -41,7 +41,7 @@ ctest --test-dir build --output-on-failure
 
 ## Команда
 - artemiks727: структура проекта, класс BMP
-- maryana: наложение водяного знака
+- maryasch: наложение водяного знака
 - MaxDemidov08: интеграция, тесты, CI, документация
 
 ## Технологии и цели
