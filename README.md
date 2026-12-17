@@ -1,7 +1,5 @@
 # Водяной знак на BMP
 
-![CI](https://github.com/artemiks727/ISRPOlabwork6/actions/workflows/ci.yml/badge.svg)
-
 Программа на C++ накладывает водяной знак (второе изображение) на BMP и сохраняет результат в новый файл.
 Поддерживаются 24-битные BMP без сжатия.
 
