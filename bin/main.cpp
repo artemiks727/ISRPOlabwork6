@@ -5,37 +5,42 @@
 #include "../lib/watermark.hpp"
 
 int main(int argc, char** argv) {
-    if(argc != 2) {
-        std::cerr << "Использование : <путь к bmp файлу для применения водяного знака>.\n";
+    if (argc != 4) {
+        std::cerr << "Использование: " << argv[0]
+                  << " <исходный.bmp> <водяной_знак.bmp> <результат.bmp>\n";
         return 1;
     }
+
+    const std::string original_name = argv[1];
+    const std::string watermark_name = argv[2];
+    const std::string result_name = argv[3];
+
     Bmp original;
     Bmp mark;
 
-    std::string original_name = argv[1];
+    std::cout << "Загрузка исходного изображения...\n";
     if (!original.load(original_name)) {
-        std::cerr << "Cannot load original image.\n";
+        std::cerr << "Не удалось загрузить изображение: " << original_name << '\n';
         return 1;
     }
 
-    std::string watermark_name = "out_inverted.bmp";
+    std::cout << "Загрузка водяного знака...\n";
     if (!mark.load(watermark_name)) {
-        std::cerr << "Cannot load watermark image: <" << watermark_name << ">.\n";
+        std::cerr << "Не удалось загрузить водяной знак: " << watermark_name << '\n';
         return 1;
     }
 
+    std::cout << "Наложение водяного знака...\n";
     if (!ApplyWatermark(original, mark, 0.3)) {
-        std::cerr << "Cannot apply watermark\n";
+        std::cerr << "Не удалось наложить водяной знак\n";
         return 1;
     }
 
-    std::string result_name = "result.bmp";
     if (!original.save(result_name)) {
-        std::cerr << "Cannot save result\n";
+        std::cerr << "Не удалось сохранить результат: " << result_name << '\n';
         return 1;
     }
 
-    std::cout << "Watermark applied successfully!\n";
-
+    std::cout << "Готово: " << result_name << '\n';
     return 0;
 }
